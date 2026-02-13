@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <header class="header">
+      <h1>TETRIS</h1>
+      <p class="subtitle">Use as setas ou WASD • Espaço = drop</p>
+    </header>
+
+    <main class="game-area">
+      <aside class="side-panel left-panel">
+        <div class="panel-box">
+          <span class="label">Nível</span>
+          <span id="level" class="value">1</span>
+        </div>
+        <div class="panel-box">
+          <span class="label">Linhas</span>
+          <span id="lines" class="value">0</span>
+        </div>
+        <div class="panel-box next-box">
+          <span class="label">Próxima</span>
+          <canvas id="nextCanvas" width="120" height="120"></canvas>
+        </div>
+      </aside>
+
+      <div class="board-wrapper">
+        <canvas id="gameCanvas" width="300" height="600"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-content">
+            <p id="overlayTitle">PAUSA</p>
+            <p id="overlaySubtitle">Pressione ESPAÇO para continuar</p>
+          </div>
+        </div>
+        <div id="gameOverOverlay" class="overlay game-over-overlay hidden">
+          <div class="overlay-content">
+            <p class="game-over-title">GAME OVER</p>
+            <p id="finalScore">Pontuação: 0</p>
+            <button id="restartBtn" class="restart-btn">JOGAR NOVAMENTE</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-box score-box">
+          <span class="label">Pontuação</span>
+          <span id="score" class="value">0</span>
+        </div>
+        <div class="panel-box">
+          <span class="label">Recorde</span>
+          <span id="highScore" class="value">0</span>
+        </div>
+        <div class="controls-box">
+          <span class="label">Controles</span>
+          <ul>
+            <li>← → ou A D: Mover</li>
+            <li>↑ ou W: Girar</li>
+            <li>↓ ou S: Descer</li>
+            <li>Espaço: Drop</li>
+            <li>P: Pausar</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <button id="startBtn" class="start-btn">INICIAR JOGO</button>
+    </footer>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>

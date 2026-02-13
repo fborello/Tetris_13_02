@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #e8eef4;
+  --bg-panel: #f4f8fc;
+  --accent: #2563eb;
+  --accent-glow: #3b82f6;
+  --accent-soft: #93c5fd;
+  --text: #1e3a5f;
+  --text-muted: #64748b;
+  --border: rgba(37, 99, 235, 0.25);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse at 20% 80%, rgba(37, 99, 235, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(147, 197, 253, 0.12) 0%, transparent 50%);
+  color: var(--text);
+  font-family: 'Press Start 2P', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 900px;
+}
+
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2rem;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(37, 99, 235, 0.25);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 0.5rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.game-area {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 140px;
+}
+
+.panel-box {
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.panel-box .label {
+  display: block;
+  font-size: 0.5rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.panel-box .value {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.next-box {
+  padding: 0.5rem;
+}
+
+.next-box canvas {
+  display: block;
+  margin: 0.25rem auto 0;
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 4px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.score-box .value {
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+.controls-box {
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.4rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.controls-box ul {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.board-wrapper {
+  position: relative;
+  padding: 8px;
+  background: var(--bg-panel);
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.15);
+}
+
+#gameCanvas {
+  display: block;
+  background: #dbeafe;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.overlay {
+  position: absolute;
+  inset: 8px;
+  background: rgba(219, 234, 254, 0.94);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  text-align: center;
+  padding: 2rem;
+}
+
+.overlay-content p {
+  font-size: 0.7rem;
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}
+
+#overlayTitle {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.game-over-overlay .game-over-title {
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.7; }
+}
+
+#finalScore {
+  font-size: 0.5rem;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.restart-btn,
+.start-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.restart-btn:hover,
+.start-btn:hover {
+  background: var(--accent-glow);
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
+}
+
+.restart-btn:active,
+.start-btn:active {
+  transform: scale(0.98);
+}
+
+.footer {
+  margin-top: 0.5rem;
+}
+
+#startBtn {
+  font-size: 0.6rem;
+  padding: 1rem 2rem;
+}
+
+@media (max-width: 700px) {
+  .game-area {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .side-panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: auto;
+    max-width: 300px;
+  }
+
+  .controls-box {
+    flex: 1 1 100%;
+  }
+}
